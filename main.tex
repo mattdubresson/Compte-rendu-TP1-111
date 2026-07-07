@@ -1,0 +1,383 @@
+\documentclass[a4paper,12pt,notitlepage,oneside]{article}
+% Fichier de base prévu pour fonctionner avec un fichier source encodé en UTF-8
+% et compilé avec la commande "pdflatex" dans un terminal (OS Unix)
+% Des détails sur les packages utilisés sont indiqués ci-dessous, certains sont commentés
+% (ligne commençant par "%") mais sont mis afin de vous aider à trouver réponses à vos questions !
+% => ce n'est pas inutile de commencer par lire les courts descriptifs des packages donnés
+% ci-dessous. Pour plus d'informations sur un package, vous tapez "LaTeX LeNomDuPackage" sur votre 
+% moteur de recherche préféré et vous devriez trouver la réponse à votre question !
+%-------------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+% permet d'utiliser les caractères utf-8, ce qui signifie que vous pouvez 
+% taper directement les caractères accentués. En effet, sans cette extension, 
+% il est nécessaire d'utiliser une syntaxe particulière pour l'affichage des 
+% accents. Essayer [latin1] si votre fichier est en iso-latin1 aussi connu sous
+% le nom iso-8859-1.
+% Si vous travaillez dans un environnement Windows [ansinew]
+% Si vous travaillez dans un environnement MacOS [applemac]
+%-------------------------------------------------------------------------------
+\usepackage[greek,english,french]{babel}
+% babel : choose the langue. many are possible
+% for instance, change Chapter [english] in Chapitre [french]
+% On peut aussi utiliser babel pour écrire un document en plusieurs langues.
+% Pour cela, il faut lui donner en option la liste de toutes les langues 
+% qui seront utilisées en plaçant en dernier la langue principale du document.
+%-------------------------------------------------------------------------------
+\usepackage[cyr]{aeguill}
+% permet d'inclure la package ae en le complétant afin de pouvoir utiliser 
+% les guillemets français («»).
+% Le package ae utilise des fontes virtuelles afin d'utiliser en interne 
+% le codage T1 (qui permet la césure correcte des mots accentués)
+% et d'utiliser tout de même en externe les polices Computer Modern (OT1)
+% qui sont les seules à exister en version PostScript Type1 gratuite.
+% Ceci permet, par exemple, de faire des documents PDF de qualité 
+% sans être obligé d'utiliser les polices Adobe de base (Times, Courrier...)
+% ou de payer les polices EC en PostScript Type1.
+
+\usepackage{enumitem}
+\usepackage{float}
+%-------------------------------------------------------------------------------
+% Pour avoir Figure et Tableau à la place de FIGURE ET TABLE :
+\AtBeginDocument{
+   \renewcommand\tablename{\textsc{Tableau}}
+   \renewcommand\figurename{\textsc{Figure}}
+}
+%-------------------------------------------------------------------------------
+% si compilation via pdflatex
+% => pour les images vectorielles, utiliser ".pdf"
+% => pour les images matricielles : ".png" pour les monochromes (ou peu de couleurs) ".jpg" sinon
+% (pour certains types de compilation mettre uniquement .ps ou .eps!)
+\usepackage{graphicx}          
+%-------------------------------------------------------------------------------
+% Pour les tableaux
+\usepackage{tabularx} 
+% permet notamment un calcul automatique de la largeur des colonnes |x|         
+%-------------------------------------------------------------------------------
+\usepackage{multirow}   
+% Pour avoir des cellules sur plusieurs lignes dans les tableaux
+%-------------------------------------------------------------------------------
+\usepackage{color}
+\definecolor{ENSblue}{RGB}{0,119,139}
+% Pour pouvoir personnaliser les couleurs       
+%-------------------------------------------------------------------------------
+% Package pour pouvoir insérer des liens
+\usepackage[backref=true,colorlinks=true,linkcolor=ENSblue,urlcolor=ENSblue]{hyperref}
+% Défini la couleur des liens interne (par ex du sommaire) et des liens internet
+% Quelques options hyperref (true est la valeur par défaut) => plus d'options sur Latex_short.pdf
+% pdftitle (={text}) define the title that gets displayed in the Document Info window of Acrobat
+% pdfauthor (={text}) the name of the PDF’s author
+% bookmarks (=true,false) show or hide the bookmarks bar when displaying the document
+% colorlinks (=false,true) surround the links by color frames (false)
+%    or colors the text of the links (true). The color of these links can be
+%    configured using the following options (default colors are shown):
+%    linkcolor (=red) color of internal links (sections, pages, etc.),
+%    citecolor (=green) color of citation links (bibliography)
+%    filecolor (=magenta) color of file links
+%    urlcolor (=cyan) color of URL links (mail, web)
+%-------------------------------------------------------------------------------
+%\usepackage{pdfpages}
+% Permet d'incorporer des pdf "brutalement" dans un pdf pour les annexes par exemple
+%-------------------------------------------------------------------------------
+%\usepackage{fancybox}         
+% Pour faire de jolies boîtes
+%-------------------------------------------------------------------------------
+\addtolength{\textwidth}{4cm}
+\addtolength{\oddsidemargin}{-2cm}
+\addtolength{\topmargin}{-1.8cm}
+\addtolength{\textheight}{3.6cm}
+% Pour agrandir la zone d'écriture des pages du document
+%-------------------------------------------------------------------------------
+% Permet d'insérer du texte sans que LaTeX ne le mette en forme
+\usepackage{verbatim}
+\usepackage{amsmath}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\author{Le Guevel Malo / Dubresson Matteo}
+\title{Matériaux complexes : du minéral au vivant \\ Compte rendu TP n°1}
+\date{}
+\pagestyle{plain}
+
+\begin{document}
+
+\maketitle
+
+\vspace{1 cm}
+\begin{center}
+-- Version du \today~ --
+\end{center}
+\vspace{1 cm}
+
+\tableofcontents
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section{Introduction}
+L'objectif de ce TP est de mesurer de la manière la plus précise les signaux électriques du corps humain. Ceci a plusieurs applications médicales telles que l'électrocardiographie et l'électromyographie de surface qui permettent de rendre compte respectivement de l'activité du coeur et des muscles. L'enjeu principal est de trouver un moyen optimal d'amplifier ces signaux sans pour autant amplifier le bruit inhérent aux mesures expérimentales.
+
+
+\section{Problématique de la mesure}
+\noindent Nous avons d'abord commencé par mesurer la tension de Malo, via la sonde de mesure 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{WhatsApp Image 2025-09-25 at 10.32.30.jpeg} % adapte le nom et la taille
+    \caption{Prise de tension de Malo}
+\end{figure}
+
+\noindent Comme le taux de réjection de mode commun s'écrit : 
+\[ \tau _{rejection} = 20log(\frac{G_d}{G_{MC}})
+\]
+Et que l'on essaye de minimiser le gain de mode commun du montage ($G_{MC}$), alors la contrainte est que le taux de réjection du mode commun doit être le plus élevé possible. 
+
+\vspace{1cm}
+
+
+
+
+
+
+\section{Amplificateur de différence: mesure du taux de rejection de mode commun}
+
+\subsection{Etude du montage différentiel}
+\noindent On considère le montage suivant
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Capture d'écran 2025-09-25 133431}
+    \caption{ALI}
+\end{figure}
+\vspace{0.7cm}
+\begin{enumerate}[label=\alph*)]
+    \item Dans le cas parfait, donner l'expression de la tension $V_s$  en fonction de : $V_1, V_2, R_1_,_2_,_3_,_4$
+\end{enumerate}
+\vspace{0.7cm}
+L'ALI considéré possède une rétroaction sur la borne inverseuse. On peut donc ultiliser l'hypothèse du régime linéaire.
+On a ainsi $V_- = V_+$.
+
+\noindent Or on peut montrer grâce au théorème de Millmann que : 
+\[
+V_-=\frac{\frac{V_2}{R_3}+\frac{V_s}{R_4}}{\frac{1}{R_3}+\frac{1}{R_4}}
+\]
+D'où, \[V_-=\frac{V_2R_4+V_sR_3}{R_3+R_4}\]
+Par ailleurs d'après le pont diviseur de tension, \[V_+=\frac{R_2}{R_1+R_2}V1\] 
+Ainsi, \[V_-=\frac{V_2R_4+V_sR_3}{R_3+R_4}=\frac{R_2}{R_1+R_2}V1=V_+\]
+Pour conclure, \[V_s=\frac{(R_3+R_4)R_2}{(R_1+R_2)R_3}V_1-\frac{R_4}{R_3}V_2\]
+\begin{enumerate}
+\vspace{0.7cm}
+    \item On prend le cas $R_1=R_3$ et $R_2=R_4$:
+\end{enumerate}
+\vspace{0.7cm}
+
+\noindent L'équation devient donc : \[V_s=\frac{R_2}{R_1}(V_1-V_2)\]
+\begin{itemize}
+    \item que vaut $V_s$ si $V_1=V_2=V_m_c$
+
+    \[V_s=0\]
+    
+    \item que vaut $V_s$ si $V_1=-V_2=V_d$
+
+    \[V_s=2\frac{R_2}{R_1}V_d\]
+\end{itemize}
+
+
+\subsection{Manipulation}
+\vspace{0.7cm}
+\begin{enumerate}[label=\alph*),start=3]
+    \item  Réaliser le montage. On prendra toutes les résistances égales à 1M$\Omega $
+\end{enumerate}
+\vspace{0.7cm}
+Nous avons réalisé le montage de l'Amplificateur de différence : 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{WhatsApp Image 2025-09-25 at 10.32.30 (2).jpeg}
+    \caption{Premier montage}
+\end{figure}
+\begin{enumerate}[label=\alph*),start=4]
+    \item Mesurer le Gain différentiel du montage $(G_d)$
+\end{enumerate}
+\vspace{0.7cm}
+Pour mesurer le $G_d$ du montage, étant donné la formule : 
+\begin{equation*}
+    V_s=G_d(V_a-V_b) + G_{MC}(\frac{Va+Vb}{2})
+\end{equation*}
+
+\noindent Il faut mesurer la sortie en prenant comme entrée $V_a=-V_b$ , pour au final avoir comme relation : 
+\begin{equation*}
+    G_d=\frac{V_s}{2V_a}
+\end{equation*}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Mesure Gd.png}
+    \caption{Capture de l'oscilloscope mesurant Vs pour $V_a=1V$ et $V_b=-1V$}}
+\end{figure}
+
+
+\noindent La mesure effectuée, avec $V_a=1V$ et $V_b=-1V$, nous a donné via l'oscilloscope $V_s=880mV$ (Cf FIGURE 4). Ainsi, en faisant l'application numérique, on obtient finalement que : 
+\[
+G_d=440\,mV
+\]
+\vspace{0.4cm}
+\begin{enumerate}[label=\alph*),start=5]
+    \item Mesurer le Gain de mode commun du montage $(G_{MC})$
+\end{enumerate}
+\vspace{0.7cm}
+\noindent Pour mesurer le $G_{MC}$ du montage,  Il faut mesurer la sortie en prenant comme entrée $V_a=V_b$ , pour au final avoir comme relation : 
+\[    G_{MC}=\frac{V_s}{V_a}     \]
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Mesure Gmc.png}
+    \caption{Capture de l'oscilloscope mesurant Vs pour $V_a=V_b=1V$}
+\end{figure}
+
+\noindent La mesure effectuée, avec $V_a=1V$ et $V_b=1V$, nous a donné via l'oscilloscope $V_s=931mV$ (Cf FIGURE 5). Ainsi, en faisant l'application numérique, on obtient finalement que : 
+\[
+G_{MC}=930\,mV
+\]
+
+\noindent Le montage n'étant pas optimisé, il est normal que beaucoup de signaux parasites persistent, et donc que $G_d < G_{MC}$
+\vspace{0.4cm}
+\vspace{0.7cm}
+\begin{enumerate}[label=\alph*),start=6]
+    \item En déduire la valeur du taux de réjection de mode commun mesuré
+\end{enumerate}
+\vspace{0.7cm}
+\noindent Rappelons que la formule est : 
+\[ \tau _{rejection} = 20log(\frac{G_d}{G_{MC}})
+\]
+Ainsi, étant donné que nous connaissons les valeurs numériques des deux gains : 
+\[ \tau _{rejection} = -6,5\, dB
+\]
+\vspace{0.3cm}
+\begin{enumerate}[label=\alph*),start=7]
+    \item Conclure quand à la pertinence du montage pour la mesure de l'activité électrique
+\end{enumerate}
+\vspace{0.7cm}
+\noindent Etant donné que le Taux de réjection de mode commun est négatif, sachant qu'on cherche à le maximiser pour avoir les résultats comprenant les moins de bruits, il nous indique donc que le montage n'est pas pertinent dans le cadre de la mesure de l'activité électrique du corp humain.  
+\vspace{0.7cm}
+\begin{enumerate}[label=\alph*),start=8]
+    \item Illustrer cette "pertinence" en relevant la tension en sortie de l'ampli. diff. si vous appliquez en entrée le potentiel de Mode Commun de votre corps. 
+\end{enumerate}
+\vspace{0.4cm}
+\noindent Après avoir mis des électrodes sur le bras de Matteo, nous obtenons la courbe suivante sur l'oscilloscope 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{WhatsApp Image 2025-09-25 at 10.32.30 (1).jpeg}
+    \caption{Malo posant les électrodes sur Matteo}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{image (3).png}
+    \caption{Capture de l'oscilloscope mesurant Vs avec en entrée le potentiel de Mode Commun de Matteo}
+\end{figure}
+
+
+\noindent On constate que le signal obtenu ne contient pas assez d'informations pour obtenir des mesures sur l'activité électrique du corps de Matteo. Le montage est donc effectivement peu pertinent 
+
+
+
+
+\subsection{Amplificateur d'instrumentation}
+\noindent Afin d'améliorer la mesure, on met en place un amplificateur d'instrumentation : 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Capture d'écran 2025-09-25 133751}
+    \caption{Amplificateur d'instrumentation}
+\end{figure}
+\begin{enumerate}[label=\alph*)]
+    \item En ne prenant en compte que le défaut lié à l'amplificateur différentiel, que vous avez mis en évidence dans la première partie, calculer théoriquement $V_s$ en fonction de $V_1$ et $V_2$ quand :
+\end{enumerate}
+
+\vspace{1cm}
+\noindent i.$V_1=V_2=V_m_c$
+\\
+\\
+\noindent On considère ici que tous les ALI fonctionnent en régime linéaire car ils ont tous une rétroaction sur leur borne inverseuse respective. On numérotera 1, 2, 3 les ALI respectivement du haut, du bas et de droite.
+
+\noindent On a ainsi \[V_+_1=V_-_1=V_2\]
+
+\[V_+_2=V_-_2=V_1\]
+D'après le théorème de Millmann, \[V_2=\frac{R_gV_s_1+RV_1}{R+R_g}\]
+D'où\[V_s_1=\frac{(R+R_g)V_2-RV_1}{R_g}\]
+Or d'après Millmann, \[V_-_3=\frac{V_s+V_s_1}{2}\]
+Donc \[V_-_3=\frac{R_gV_s+(R+R_g)V_2-RV_1}{2R_g}\]
+Par ailleurs par pont diviseur de tension \[V_+_3=\frac{V_s_2}{2}\]
+D'après Millmann \[V_1=\frac{R_g(V_s_2+RV_2)}{R+R_g}\]
+Ainsi \[V_s_2=\frac{(R_g+R)V_1-RV_2}{R_g}\]
+On conclue donc :
+
+\[V_+_3=V_-_3\]
+Soit,
+ 
+\[(R+R_g)V_1-RV_2=R_gV_s+(R+R_g)V_2-RV_1 \] 
+Enfin \[V_s=\frac{2R+R_g}{R_g}(V_1-V_2)\]
+\vspace{2cm}
+Avec $V_1=V_2=V_m_c$ , on a $V_s=0$
+
+
+
+\noindent ii. $V_1=-V_2=V_d/2$\\
+\\
+\\
+On obtient donc \[V_s=\frac{2R+R_g}{R_g}V_d\]
+\\
+\\
+iii. En déduire la valeur du taux de réjection de mode commun de l'amplificateur d'instrumentation
+\\
+\\
+\\
+Ainsi d'après la définition du taux de réjection
+\[TRMC=\ensuremath{+\infty}\]
+
+\newpage
+\begin{enumerate}[label=\alph*),start=2]
+    \item Effectuer le montage à l’aide du composant intégré INA 114. On prendra pour $R_0=R_g=500\Omega$ . $\Longrightarrow$ Examinez la Data Sheet du composant pour ses caractéristiques : donnez son taux de réjection de mode commun, sa bande passante...
+\end{enumerate}
+
+\noindent Le montage effectué est le suivant : 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Montage 2.jpeg}
+    \caption{Deuxième montage}
+\end{figure}
+
+\noindent En examinant les Data Sheet constructeur de l'INA 114, on a trouvé les différentes valeurs possibles du taux de réjection de mode commun, en fonction du gain, ainsi que la bande passante en fonction du gain, représentés dans les tableaux ci-dessous : 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{image_2025-09-25_145402328.png}
+    \caption{Extrait datasheet : Taux de rejection de mode commun de l'INA 114}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{image_2025-09-25_145520058.png}
+    \caption{Extrait datasheet : Bande passante de l'INA 114}
+\end{figure}
+
+
+
+
+
+
+
+
+\section{Problèmes rencontrés}
+L'amplificateur opérationnel utilisé en début de manipulation ne fonctionnait pas, ce qui nous à fait perdre du temps sur les manipulations avant que l'on identifie le problème. On a aussi pris du temps à comprendre comment fonctionnaient les outils mis à notre disposition, nous empêchant ainsi d'aborder les autres parties du TP. 
+
+Cependant, ces problèmes rencontrés sont aussi source d'expérience qui nous apprennent à réagir à des problèmes expérimentaux inhérents à ce format de travail.
+
+
+
+
+
+\end{document}
